@@ -5,9 +5,10 @@ using System.Collections.Generic;
 
 public class CardGame : MonoBehaviour
 {
-    [SerializeField] private TMP_Text outputCurrentHand;
-    [SerializeField] private TMP_Text outputPlayerHand;
-    [SerializeField] private TMP_Text outputEnemyHand;
+    [SerializeField] private CardView cardPrefab;
+    [SerializeField] private Transform boardContainer;
+    [SerializeField] private Transform playerContainer;
+    [SerializeField] private Transform enemyContainer;
 
     private GameSession gameSession;
 
@@ -45,9 +46,7 @@ public class CardGame : MonoBehaviour
 
     private void TextUpdate() 
     {
-        outputCurrentHand.text = gameSession.Board.ShowHand();
-        outputPlayerHand.text = gameSession.PlayerHand.ShowHand();
-        outputEnemyHand.text = gameSession.EnemyHand.ShowHand();
+
     }
 
     private void ShowdownOutput()
