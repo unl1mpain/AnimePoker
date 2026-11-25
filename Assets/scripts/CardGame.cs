@@ -15,9 +15,8 @@ public class CardGame : MonoBehaviour
     private void Start()
     {
         gameSession = new GameSession();
-        gameSession.StateChanged += TextUpdate;
-        TextUpdate();
-
+        gameSession.StateChanged += ReDraw;
+        ReDraw();
         //TestThreePairs();
     }
 
@@ -41,12 +40,26 @@ public class CardGame : MonoBehaviour
 
     private void OnDestroy()
     {
-        gameSession.StateChanged -= TextUpdate;
+        gameSession.StateChanged -= ReDraw;
     }
 
-    private void TextUpdate() 
+    private void ReDraw()
     {
+        RedrawHand(boardContainer, gameSession.Board);
+        RedrawHand(enemyContainer, gameSession.EnemyHand);
+        RedrawHand(playerContainer, gameSession.PlayerHand);
+    }
 
+    private void RedrawHand(Transform container, Hand hand)
+    {
+        for (int i = 0; i < container.childCount; i++)
+        {
+            Destroy(container.GetChild(i).gameObject);
+        }
+        foreach (Card card in hand.GetHand())
+        {
+            Instantiate(cardPrefab, container).Show(card);
+        }
     }
 
     private void ShowdownOutput()

@@ -16,7 +16,7 @@ public class HandEvaluator
         new HighCardChecker()
     };
 
-    public CombinationResult Evaluate(List<Card> hand, List<Card> table)
+    public CombinationResult Evaluate(IReadOnlyList<Card> hand, IReadOnlyList<Card> table)
     {
         List<Card> cards = new List<Card>(table);
         foreach (Card card in hand)

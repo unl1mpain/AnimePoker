@@ -9,7 +9,7 @@ public class Hand
 
     public virtual void AddCard(Card card)
     {
-        if (hand.Count < 5)
+        if (!IsFull)
             hand.Add(card);
     }
 
@@ -28,5 +28,5 @@ public class Hand
         return sb.ToString();
     }
 
-    public List<Card> GetHand() => hand;
+    public IReadOnlyList<Card> GetHand() => hand;
 }
