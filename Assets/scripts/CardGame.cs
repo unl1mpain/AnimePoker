@@ -24,18 +24,33 @@ public class CardGame : MonoBehaviour
     {
         if (Keyboard.current.eKey.wasPressedThisFrame) // draw
         {
-            gameSession.DrawCard();        
+            DrawCard();
         }
 
         if (Keyboard.current.fKey.wasPressedThisFrame)  // очистка партии и старт новой
         {
-            gameSession.NewDeal();
+            NewDeal();
         }
 
         if (Keyboard.current.hKey.wasPressedThisFrame) // проверка комбинации
         {
-            ShowdownOutput();
+            Showdown();
         }
+    }
+
+    public void DrawCard()
+    {
+        gameSession.DrawCard();
+    }
+
+    public void NewDeal()
+    {
+        gameSession.NewDeal();
+    }
+
+    public void Showdown()
+    {
+        ShowdownOutput();
     }
 
     private void OnDestroy()
