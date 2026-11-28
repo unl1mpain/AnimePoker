@@ -1,13 +1,16 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class CardView : MonoBehaviour
 {
-    [SerializeField] private TMP_Text label;
+    [SerializeField] private CardSpriteSet spriteSet;
+    [SerializeField] private Image cardImage;
 
     public void Show(Card card)
     {
-        label.text = $"{RankToText(card.Rank)} {SuitToText(card.Suit)}";
+        cardImage.sprite = spriteSet.GetSprite(card.Suit, card.Rank);
     }
 
     private string RankToText(Rank rank)

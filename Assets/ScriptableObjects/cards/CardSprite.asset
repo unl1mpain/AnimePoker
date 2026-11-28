@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14af5431b0cab234d8ecc4d0b620edf2, type: 3}
+  m_Name: CardSprite
+  m_EditorClassIdentifier: Assembly-CSharp::CardSpriteSet
+  cardSpriteEntrys:
+  - Suit: 0
+    Rank: 2
+    CardIcon: {fileID: 21300000, guid: 007bf923eaa743644abd2137552dfb47, type: 3}
+  - Suit: 0
+    Rank: 3
+    CardIcon: {fileID: 21300000, guid: eac0d527f74580445b516e855b49e7b8, type: 3}
+  - Suit: 0
+    Rank: 4
+    CardIcon: {fileID: 21300000, guid: 30bdd7daadd163748935b4928c3dfb5b, type: 3}
+  - Suit: 0
+    Rank: 5
+    CardIcon: {fileID: 21300000, guid: ed96af8592b5802469e8ab71cfc84f15, type: 3}
+  - Suit: 0
+    Rank: 6
+    CardIcon: {fileID: 21300000, guid: a3ba3da5a50c72e4d9325643d8ae48d7, type: 3}
+  - Suit: 0
+    Rank: 7
+    CardIcon: {fileID: 21300000, guid: 28e0e43ef73e39f469662e05f3d9bdb7, type: 3}
+  - Suit: 0
+    Rank: 8
+    CardIcon: {fileID: 21300000, guid: 9c64c037072f7bb4881347ef76ec19ea, type: 3}
+  - Suit: 0
+    Rank: 9
+    CardIcon: {fileID: 21300000, guid: ce833b3bf1f47bc44960ed4503feca90, type: 3}
+  - Suit: 0
+    Rank: 10
+    CardIcon: {fileID: 21300000, guid: db763b04486bfa242ba01196d5116326, type: 3}
+  - Suit: 0
+    Rank: 11
+    CardIcon: {fileID: 21300000, guid: b0788386f36974b4092af14eb565b575, type: 3}
+  - Suit: 0
+    Rank: 12
+    CardIcon: {fileID: 21300000, guid: 34d1c9aa71a60de45bf2681b6908bc3b, type: 3}
+  - Suit: 0
+    Rank: 13
+    CardIcon: {fileID: 21300000, guid: 9d639f49513d8f044b8f1a3b8e334e0a, type: 3}
+  - Suit: 0
+    Rank: 14
+    CardIcon: {fileID: 21300000, guid: 5dc3f3107d41f164c9ac6f32c2735235, type: 3}
+  - Suit: 3
+    Rank: 2
+    CardIcon: {fileID: 21300000, guid: b6b150ed960b9e04c9a99abe65f46fdf, type: 3}
+  - Suit: 3
+    Rank: 3
+    CardIcon: {fileID: 21300000, guid: 05f8abce5ba1cbb4bb7de365eb19073a, type: 3}
+  - Suit: 3
+    Rank: 4
+    CardIcon: {fileID: 21300000, guid: bde5fa8a22bc8f4409f78db9840cc96b, type: 3}
+  - Suit: 3
+    Rank: 5
+    CardIcon: {fileID: 21300000, guid: 495238de38b940741842ade52a763225, type: 3}
+  - Suit: 3
+    Rank: 6
+    CardIcon: {fileID: 21300000, guid: 84a13b54ba6b0e54db7015f97b5fd952, type: 3}
+  - Suit: 3
+    Rank: 7
+    CardIcon: {fileID: 21300000, guid: 2fc464a4c2995594c8e0dcd95d316ac0, type: 3}
+  - Suit: 3
+    Rank: 8
+    CardIcon: {fileID: 21300000, guid: ae676ebcc8e54a94e8c5a6975470569a, type: 3}
+  - Suit: 3
+    Rank: 9
+    CardIcon: {fileID: 21300000, guid: 469c69be2a88a024291f261e16dc8b57, type: 3}
+  - Suit: 3
+    Rank: 10
+    CardIcon: {fileID: 21300000, guid: b4a4aaa9d1008804d9fe0b6da09c69b6, type: 3}
+  - Suit: 3
+    Rank: 11
+    CardIcon: {fileID: 21300000, guid: a7647e2921adfe345ba862bb62a7d7b8, type: 3}
+  - Suit: 3
+    Rank: 12
+    CardIcon: {fileID: 21300000, guid: 84554b9657044374399f350f447ca748, type: 3}
+  - Suit: 3
+    Rank: 13
+    CardIcon: {fileID: 21300000, guid: 4cfb685db8fcdd848a0a782354ac5535, type: 3}
+  - Suit: 3
+    Rank: 14
+    CardIcon: {fileID: 21300000, guid: a49d4fd754293f24085f898206027478, type: 3}
+  - Suit: 1
+    Rank: 2
+    CardIcon: {fileID: 21300000, guid: e3068e195fb9ace4aa77ab8e9f2a9f29, type: 3}
+  - Suit: 1
+    Rank: 3
+    CardIcon: {fileID: 21300000, guid: f43834cfc1c19a845b639f3f7b19022f, type: 3}
+  - Suit: 1
+    Rank: 4
+    CardIcon: {fileID: 21300000, guid: e017e3ae8b0758746999b364e77e4d11, type: 3}
+  - Suit: 1
+    Rank: 5
+    CardIcon: {fileID: 21300000, guid: eb0c5640e1d50034db30c942d6545c9a, type: 3}
+  - Suit: 2
+    Rank: 14
+    CardIcon: {fileID: 21300000, guid: 454047072cda7454bbc0dbdfc886bc37, type: 3}
+  - Suit: 1
+    Rank: 6
+    CardIcon: {fileID: 21300000, guid: 4499a723c6f237d44aff2cb27f66aaa1, type: 3}
+  - Suit: 1
+    Rank: 7
+    CardIcon: {fileID: 21300000, guid: 097d580b0214b0b4d9981a1f38012e3f, type: 3}
+  - Suit: 1
+    Rank: 8
+    CardIcon: {fileID: 21300000, guid: fe4b3f18ea8e1bc45a05d93e0a699a25, type: 3}
+  - Suit: 1
+    Rank: 9
+    CardIcon: {fileID: 21300000, guid: c10c7bf68519a164cbc44cfb8621d938, type: 3}
+  - Suit: 1
+    Rank: 10
+    CardIcon: {fileID: 21300000, guid: 080f75ba936d959408757c3c9431b6c2, type: 3}
+  - Suit: 1
+    Rank: 11
+    CardIcon: {fileID: 21300000, guid: 63ffabb7b9e2f3a4495942ab650f65c9, type: 3}
+  - Suit: 1
+    Rank: 12
+    CardIcon: {fileID: 21300000, guid: a4fd2ce0ec5a17e45883bf9b57ac4ac4, type: 3}
+  - Suit: 1
+    Rank: 13
+    CardIcon: {fileID: 21300000, guid: db90a03839ae23b4d83079f5d49bc205, type: 3}
+  - Suit: 1
+    Rank: 14
+    CardIcon: {fileID: 21300000, guid: a0fe941d60ceecf42a25996ddb46ae1c, type: 3}
+  - Suit: 2
+    Rank: 2
+    CardIcon: {fileID: 21300000, guid: 5d8253c98f6fdf649b035502a7d47bbe, type: 3}
+  - Suit: 2
+    Rank: 3
+    CardIcon: {fileID: 21300000, guid: a4a3d8be127c6f94aa18275ce0d9a048, type: 3}
+  - Suit: 2
+    Rank: 4
+    CardIcon: {fileID: 21300000, guid: def65cfde6888904d8896cbb0e96db09, type: 3}
+  - Suit: 2
+    Rank: 5
+    CardIcon: {fileID: 21300000, guid: d7ffa488a31928a46b3b9d001197192b, type: 3}
+  - Suit: 2
+    Rank: 6
+    CardIcon: {fileID: 21300000, guid: 3006861ad7e70094cb4963195bc840b0, type: 3}
+  - Suit: 2
+    Rank: 7
+    CardIcon: {fileID: 21300000, guid: 9c00c09d3906e954290f0d802cf094ad, type: 3}
+  - Suit: 2
+    Rank: 8
+    CardIcon: {fileID: 21300000, guid: 4d361dcd6ebb8f0448a85947f7758b87, type: 3}
+  - Suit: 2
+    Rank: 9
+    CardIcon: {fileID: 21300000, guid: 1297bdd7d9d260945b86f0027841704a, type: 3}
+  - Suit: 2
+    Rank: 10
+    CardIcon: {fileID: 21300000, guid: 53010dc124048a3429480bd139b9f973, type: 3}
+  - Suit: 2
+    Rank: 11
+    CardIcon: {fileID: 21300000, guid: 51c51e90fdc54f640b4cfd3ba8e08e55, type: 3}
+  - Suit: 2
+    Rank: 12
+    CardIcon: {fileID: 21300000, guid: 668ba05ac7c525545ad2293e7d92f9dd, type: 3}
+  - Suit: 2
+    Rank: 13
+    CardIcon: {fileID: 21300000, guid: 2fecff0ccdec9594aab1d6b035298664, type: 3}
