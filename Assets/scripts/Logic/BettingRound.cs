@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public enum RoundStateType
 {
-    RoundStarted,
+    NotStarted,
     PlayersAct,
     RoundEnded
 }
@@ -17,30 +17,39 @@ public class BettingRound
     private int currentIndex;
     private Player CurrentPlayer => playerList[currentIndex];
 
-    public BettingRound(List<Player> players)
-    {
-        playerList = players;
-        playerCount = players.Count;
-    }
-
     public void NextTurn() 
     {
         int turnsWithoutMove = 0;
-        while (RoundState != RoundStateType.PlayersAct)
+        while (turnsWithoutMove < playerList.Count)
         {
             if (PlayerMustAct(CurrentPlayer))
             {
                 RoundState = RoundStateType.PlayersAct;
+                CurrentPlayer.MoveDecider.RequestMove();
                 return;
             }
             currentIndex = (currentIndex + 1) % playerCount;
             turnsWithoutMove++;
-            if (turnsWithoutMove == playerList.Count)
-            {
-                RoundState = RoundStateType.RoundEnded;
-                return;
-            }
         }
+        RoundState = RoundStateType.RoundEnded;
+        foreach (Player player in playerList)
+        {
+            player.MoveDecider.MoveChosen -= OnMoveChosen;
+        }
+    }
+
+    public BettingRound(List<Player> players)
+    {
+        playerList = players;
+        playerCount = players.Count;
+        foreach (Player player in playerList)
+        {
+            player.MoveDecider.MoveChosen += OnMoveChosen;
+        }
+    }
+
+    private void OnMoveChosen(TurnAction action)
+    {
     }
 
     private bool PlayerMustAct(Player player)
