@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public enum RoundStateType
 {
@@ -28,8 +29,8 @@ public class BettingRound
                 CurrentPlayer.MoveDecider.RequestMove();
                 return;
             }
-            currentIndex = (currentIndex + 1) % playerCount;
-            turnsWithoutMove++;
+            currentIndex = (currentIndex + 1) % playerCount; // индекс сдвигается здесь, поэтому в OnMoveChosen сдвиг не нужен
+            turnsWithoutMove++; 
         }
         RoundState = RoundStateType.RoundEnded;
         foreach (Player player in playerList)
@@ -48,14 +49,88 @@ public class BettingRound
         }
     }
 
-    private void OnMoveChosen(TurnAction action)
+    private void OnMoveChosen(TurnAction action) // TODO: all-in
     {
+        if (RoundState != RoundStateType.PlayersAct || CurrentPlayer.HasFolded || !ActionIsValid(action))
+            return;
+
+        switch (action.MoveType)
+        {
+            case TurnActionType.Fold:
+                CurrentPlayer.Fold();
+                break;
+
+            case TurnActionType.Check:
+                CurrentPlayer.Check();
+                break;
+
+            case TurnActionType.Call:
+                CurrentPlayer.NewStake(maxStake);
+                break;
+
+            case TurnActionType.Raise:
+                maxStake = action.RaiseTo;
+                CurrentPlayer.NewStake(action.RaiseTo);
+                    break;
+            default:
+                throw new System.ArgumentException("Непонятный ввод");
+        }
+        
+        NextTurn();
+    }
+
+    private bool ActionIsValid(TurnAction action)
+    {
+        TurnActionType moveType = action.MoveType;
+        switch (moveType)
+        {
+            case TurnActionType.Fold:
+                return true;
+
+            case TurnActionType.Check:
+                if (CurrentPlayer.CurrentStake != maxStake)
+                {
+                    return false;
+                    throw new System.ArgumentException("Нельзя сделать чек, ставка слишком мала!");
+                }
+                return true;
+
+            case TurnActionType.Call:
+                if (CurrentPlayer.CurrentStake >= maxStake)
+                {
+                    return false;
+                    throw new System.ArgumentException("Нельзя сделать call, ставка и так слишком большая!");
+                }
+                return true;
+
+            case TurnActionType.Raise:
+                if (action.RaiseTo <= maxStake)
+                {
+                    return false;
+                    throw new System.ArgumentException("Нельзя сделать Raise, рейз меньше макс ставки");
+                }
+                else if (CurrentPlayer.ChipsCount < (action.RaiseTo - CurrentPlayer.CurrentStake))
+                {
+                    return false;
+                    throw new System.ArgumentException("Нельзя сделать Raise, не хватает денег");
+                }
+                return true;
+
+            default:
+                {
+                    return false;
+                }
+        }
     }
 
     private bool PlayerMustAct(Player player)
     {
+        if (player.HasFolded)
+            return false;
+
         if (player.FirstMoveMade == false || player.CurrentStake < maxStake)
             return true;
+
         return false;
     }
 }
