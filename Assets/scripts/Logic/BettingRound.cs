@@ -18,7 +18,7 @@ public class BettingRound
     private int currentIndex;
     private Player CurrentPlayer => playerList[currentIndex];
 
-    public void NextTurn() 
+    public void NextTurn()
     {
         int turnsWithoutMove = 0;
         while (turnsWithoutMove < playerList.Count)
@@ -26,13 +26,14 @@ public class BettingRound
             if (PlayerMustAct(CurrentPlayer))
             {
                 RoundState = RoundStateType.PlayersAct;
-                CurrentPlayer.MoveDecider.RequestMove();
+                CurrentPlayer.MoveDecider.RequestMove(new PlayerInfo(maxStake, CurrentPlayer));
                 return;
             }
             currentIndex = (currentIndex + 1) % playerCount; // индекс сдвигается здесь, поэтому в OnMoveChosen сдвиг не нужен
-            turnsWithoutMove++; 
+            turnsWithoutMove++;
         }
         RoundState = RoundStateType.RoundEnded;
+        Debug.Log("round ended");
         foreach (Player player in playerList)
         {
             player.MoveDecider.MoveChosen -= OnMoveChosen;
@@ -58,6 +59,7 @@ public class BettingRound
         {
             case TurnActionType.Fold:
                 CurrentPlayer.Fold();
+                Debug.Log("Player folded");
                 break;
 
             case TurnActionType.Check:
@@ -66,16 +68,20 @@ public class BettingRound
 
             case TurnActionType.Call:
                 CurrentPlayer.NewStake(maxStake);
+                Debug.Log("Call made to");
+                Debug.Log(maxStake);
                 break;
 
             case TurnActionType.Raise:
                 maxStake = action.RaiseTo;
                 CurrentPlayer.NewStake(action.RaiseTo);
-                    break;
+                Debug.Log("Raise made to");
+                Debug.Log(maxStake);
+                break;
             default:
                 throw new System.ArgumentException("Непонятный ввод");
         }
-        
+
         NextTurn();
     }
 
