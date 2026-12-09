@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public enum RoundStateType
 {
@@ -36,6 +37,7 @@ public class BettingRound
         Debug.Log("round ended");
         foreach (Player player in playerList)
         {
+            Debug.Log(string.Join(", ", player.ChipsCount, player.CurrentStake, player.HasAllIn));
             player.MoveDecider.MoveChosen -= OnMoveChosen;
         }
     }
@@ -53,7 +55,15 @@ public class BettingRound
     private void OnMoveChosen(TurnAction action) // TODO: all-in
     {
         if (RoundState != RoundStateType.PlayersAct || CurrentPlayer.HasFolded || !ActionIsValid(action))
+        {
+            if (!ActionIsValid(action))
+            {
+                Debug.Log("Действие недоступно!");
+                Debug.Log(action.MoveType);
+            }
             return;
+        }
+            
 
         switch (action.MoveType)
         {
@@ -69,7 +79,7 @@ public class BettingRound
             case TurnActionType.Call:
                 CurrentPlayer.NewStake(maxStake);
                 Debug.Log("Call made to");
-                Debug.Log(maxStake);
+                Debug.Log(CurrentPlayer.CurrentStake);
                 break;
 
             case TurnActionType.Raise:
@@ -131,9 +141,8 @@ public class BettingRound
 
     private bool PlayerMustAct(Player player)
     {
-        if (player.HasFolded)
+        if (player.HasFolded || player.HasAllIn)
             return false;
-
         if (player.FirstMoveMade == false || player.CurrentStake < maxStake)
             return true;
 

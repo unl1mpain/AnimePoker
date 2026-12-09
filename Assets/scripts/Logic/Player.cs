@@ -7,6 +7,7 @@ public class Player
     public bool FirstMoveMade { get; private set; }
     public IMoveDecider MoveDecider { get; private set; }
     public bool HasFolded { get; private set; }
+    public bool HasAllIn {  get; private set; }
 
     public Player(int chipsCount, IMoveDecider moveDecider)
     {
@@ -30,9 +31,15 @@ public class Player
 
     public void NewStake(int stake)
     {
-        if (stake > (ChipsCount + CurrentStake))
-        { 
-            throw new System.ArgumentException("Ставка слишком велика!");
+        if (stake >= (ChipsCount + CurrentStake)) // дублирование кода переделать бы по хорошему
+        {
+            HasAllIn = true;
+            CurrentStake = ChipsCount + CurrentStake;
+            ChipsCount = 0;
+            Debug.Log("All in!");
+            FirstMoveMade = true;
+            return;
+            //throw new System.ArgumentException("Ставка слишком велика!");
         }
         ChipsCount -= (stake - CurrentStake);
         CurrentStake = stake;
