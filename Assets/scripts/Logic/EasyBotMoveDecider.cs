@@ -15,11 +15,6 @@ public class EasyBotMoveDecider : IMoveDecider
         int currentStake = playerInfo.CurrentStake;
         int maxStake = playerInfo.MaxStake;
         int chipsCount = playerInfo.ChipsCount; 
-
-        if (maxStake > chipsCount + currentStake)
-        {
-            Debug.Log("грустинка");
-        }
             
         if (currentStake == maxStake)
         {
