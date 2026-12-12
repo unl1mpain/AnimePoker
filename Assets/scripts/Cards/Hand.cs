@@ -13,7 +13,7 @@ public class Hand
             hand.Add(card);
     }
 
-    public void ClearHand() 
+    public void ClearHand() // TODO: подумать над приватностью
     {
         hand.Clear();
     }
