@@ -1,13 +1,13 @@
 using System;
+using System.Linq;
 public class GameSession
 {
     private readonly Deck currentDeck;
     private readonly HandEvaluator evaluator = new HandEvaluator();
+    private readonly DealController dealController;
     public Hand Board { get; }
     public int PlayersCount = 2;
     public Player[] Players;
-    //public HoleCards PlayerHand { get; }
-    //public HoleCards EnemyHand { get; }
     public event Action StateChanged;
 
     public GameSession()
@@ -21,9 +21,7 @@ public class GameSession
             Players[i] = new Player(100, new EasyBotMoveDecider());
         }
 
-        //PlayerHand = new HoleCards();
-        //EnemyHand = new HoleCards();
-
+        dealController = new DealController(Players.ToList());
         NewDeal();
     }
 
