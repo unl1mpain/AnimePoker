@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,6 +14,7 @@ public class BettingRound
 {
     public RoundStateType RoundState { get; private set; }
     public bool RoundEnded => RoundState == RoundStateType.RoundEnded;
+    public event Action RoundEndedAction;
     private int maxStake;
     private readonly List<Player> playerList = new List<Player>();
     private int playerCount;
@@ -34,7 +36,7 @@ public class BettingRound
             turnsWithoutMove++;
         }
         RoundState = RoundStateType.RoundEnded;
-        Debug.Log("round ended");
+        RoundEndedAction?.Invoke();
         foreach (Player player in playerList)
         {
             Debug.Log(string.Join(", ", player.ChipsCount, player.CurrentStake, player.HasAllIn));
