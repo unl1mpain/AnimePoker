@@ -4,16 +4,25 @@ public class GameSession
     private readonly Deck currentDeck;
     private readonly HandEvaluator evaluator = new HandEvaluator();
     public Hand Board { get; }
-    public HoleCards PlayerHand { get; }
-    public HoleCards EnemyHand { get; }
+    public int PlayersCount = 2;
+    public Player[] Players;
+    //public HoleCards PlayerHand { get; }
+    //public HoleCards EnemyHand { get; }
     public event Action StateChanged;
 
     public GameSession()
     {
         currentDeck = new Deck();
         Board = new Hand();
-        PlayerHand = new HoleCards();
-        EnemyHand = new HoleCards();
+
+        Players = new Player[PlayersCount];
+        for (int i = 0; i < PlayersCount; i++)
+        {
+            Players[i] = new Player(100, new EasyBotMoveDecider());
+        }
+
+        //PlayerHand = new HoleCards();
+        //EnemyHand = new HoleCards();
 
         NewDeal();
     }
@@ -21,14 +30,13 @@ public class GameSession
     public void NewDeal() 
     {
         Board.ClearHand();
-        PlayerHand.ClearHand();
-        EnemyHand.ClearHand();
         currentDeck.Reset();
 
-        PlayerHand.AddCard(currentDeck.Draw());
-        PlayerHand.AddCard(currentDeck.Draw());
-        EnemyHand.AddCard(currentDeck.Draw());
-        EnemyHand.AddCard(currentDeck.Draw());
+        foreach (Player player in Players)
+        {
+            player.StartDeal(currentDeck.Draw(), currentDeck.Draw());
+        }
+
         Board.AddCard(currentDeck.Draw());
         Board.AddCard(currentDeck.Draw());
         Board.AddCard(currentDeck.Draw());
@@ -45,8 +53,8 @@ public class GameSession
 
     public ShowdownResult ResolveShowdown()
     {
-        var playerResult = evaluator.Evaluate(PlayerHand.GetHand(), Board.GetHand());
-        var enemyResult = evaluator.Evaluate(EnemyHand.GetHand(), Board.GetHand());
+        var playerResult = evaluator.Evaluate(Players[0].Hole.GetHand(), Board.GetHand());
+        var enemyResult = evaluator.Evaluate(Players[1].Hole.GetHand(), Board.GetHand());
 
         if (playerResult == null || enemyResult == null)
         {

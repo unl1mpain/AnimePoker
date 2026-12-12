@@ -61,8 +61,8 @@ public class CardGame : MonoBehaviour
     private void ReDraw()
     {
         RedrawHand(boardContainer, gameSession.Board);
-        RedrawHand(enemyContainer, gameSession.EnemyHand);
-        RedrawHand(playerContainer, gameSession.PlayerHand);
+        RedrawHand(enemyContainer, gameSession.Players[1].Hole);
+        RedrawHand(playerContainer, gameSession.Players[0].Hole);
     }
 
     private void RedrawHand(Transform container, Hand hand)

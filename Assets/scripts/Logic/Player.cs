@@ -8,14 +8,15 @@ public class Player
     public IMoveDecider MoveDecider { get; private set; }
     public bool HasFolded { get; private set; }
     public bool HasAllIn {  get; private set; }
-
+    public HoleCards Hole { get ; private set; }
     public Player(int chipsCount, IMoveDecider moveDecider)
     {
         ChipsCount = chipsCount;
         MoveDecider = moveDecider;
+        Hole = new HoleCards();
     }
 
-    public void NewRound()
+    public void StartBettingRound()
     {
         FirstMoveMade = false;
         CurrentStake = 0;
@@ -54,5 +55,15 @@ public class Player
         Debug.Log("Check made");
         Debug.Log("Chips left:");
         Debug.Log(ChipsCount);
+    }
+
+    public void StartDeal(Card card1, Card card2)
+    {
+        Hole.ClearHand();
+        Hole.AddCard(card1);
+        Hole.AddCard(card2);
+        HasFolded = false;
+        FirstMoveMade = false;
+        HasAllIn = false;
     }
 }
