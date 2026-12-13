@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public enum RoundStateType
 {
@@ -36,22 +35,31 @@ public class BettingRound
             turnsWithoutMove++;
         }
         RoundState = RoundStateType.RoundEnded;
-        RoundEndedAction?.Invoke();
         foreach (Player player in playerList)
         {
             Debug.Log(string.Join(", ", player.ChipsCount, player.CurrentStake, player.HasAllIn));
             player.MoveDecider.MoveChosen -= OnMoveChosen;
         }
+        RoundEndedAction?.Invoke();
     }
 
     public BettingRound(List<Player> players)
     {
         playerList = players;
         playerCount = players.Count;
+    }
+
+    public void StartRound() // TODO: префлоп
+    {
         foreach (Player player in playerList)
         {
             player.MoveDecider.MoveChosen += OnMoveChosen;
+            player.StartBettingRound();
         }
+        currentIndex = 0;
+        maxStake = 0;
+        RoundState = RoundStateType.NotStarted;
+        NextTurn();
     }
 
     private void OnMoveChosen(TurnAction action) // TODO: all-in
