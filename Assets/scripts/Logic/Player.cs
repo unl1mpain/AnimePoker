@@ -34,10 +34,10 @@ public class Player
     {
         if (stake >= (ChipsCount + CurrentStake)) // дублирование кода переделать бы по хорошему
         {
-            HasAllIn = true;
             CurrentStake = ChipsCount + CurrentStake;
             ChipsCount = 0;
             Debug.Log("All in!");
+            HasAllIn = true;
             FirstMoveMade = true;
             return;
             //throw new System.ArgumentException("Ставка слишком велика!");
@@ -65,5 +65,10 @@ public class Player
         HasFolded = false;
         FirstMoveMade = false;
         HasAllIn = false;
+    }
+
+    public void GetWinnings(int winnedChips)
+    {
+        ChipsCount += winnedChips;
     }
 }

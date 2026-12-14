@@ -12,13 +12,13 @@ public enum RoundStateType
 public class BettingRound
 {
     public RoundStateType RoundState { get; private set; }
-    public bool RoundEnded => RoundState == RoundStateType.RoundEnded;
     public event Action RoundEndedAction;
     private int maxStake;
     private readonly List<Player> playerList = new List<Player>();
     private int playerCount;
     private int currentIndex;
     private Player CurrentPlayer => playerList[currentIndex];
+    public event Action<int> StakeMade;
 
     public void NextTurn()
     {
@@ -87,13 +87,23 @@ public class BettingRound
                 break;
 
             case TurnActionType.Call:
+                int stakeBefore = CurrentPlayer.CurrentStake;
                 CurrentPlayer.NewStake(maxStake);
+                if (maxStake != CurrentPlayer.CurrentStake)
+                {
+                    StakeMade?.Invoke(CurrentPlayer.CurrentStake - stakeBefore);
+                    Debug.Log("AllIn made to");
+                    Debug.Log(CurrentPlayer.CurrentStake);
+                    break;
+                }
+                StakeMade?.Invoke(maxStake - stakeBefore);
                 Debug.Log("Call made to");
                 Debug.Log(CurrentPlayer.CurrentStake);
                 break;
 
             case TurnActionType.Raise:
                 maxStake = action.RaiseTo;
+                StakeMade?.Invoke(maxStake - CurrentPlayer.CurrentStake);
                 CurrentPlayer.NewStake(action.RaiseTo);
                 Debug.Log("Raise made to");
                 Debug.Log(maxStake);

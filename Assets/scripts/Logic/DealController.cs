@@ -11,14 +11,17 @@ public enum DealStage
 public class DealController
 {
     private DealStage currentDealStage;
-    private int Bank;
+    private int Bank = 0;
     private BettingRound bettingRound;
     private readonly List<Player> playerList;
     public DealController(List<Player> players)
     {
         bettingRound = new BettingRound(players);
         bettingRound.RoundEndedAction += OnRoundEnded;
+        bettingRound.StakeMade += OnStakeMade;
+
         playerList = players;
+        currentDealStage = DealStage.Preflop;
     }
 
     private void OnRoundEnded()
@@ -40,7 +43,14 @@ public class DealController
 
         if (notFoldedCount == 1) // остался один не сбросивший, он забирает банк без вскрытия
         {
-            // отдать деньги все челу 
+            foreach (Player player in playerList)
+            {
+                if (!player.HasFolded)
+                {
+                    player.GetWinnings(Bank);
+                    Bank = 0;
+                }
+            }
 
             return;
         }
@@ -48,12 +58,27 @@ public class DealController
         if (canMoveCount > 1) // не сбросивших оба, и оба могут ходить: запуск следующей стадии
         {
             currentDealStage++;
+            if (currentDealStage == DealStage.Showdown)
+            {
+                ShowdownStart();
+                return;
+            }
             bettingRound.StartRound();
             return;
         }
 
         currentDealStage = DealStage.Showdown;
+        ShowdownStart();
         // не сбросивших оба, но ходить может только один (фолд или алл ин), карты до ривера и вскрытие
     }
 
+    private void OnStakeMade(int RaiseBankBy)
+    {
+        Bank += RaiseBankBy;
+    }
+    
+    private void ShowdownStart()
+    {
+        // что то
+    }
 }
