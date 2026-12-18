@@ -79,6 +79,17 @@ public class DealController
     
     private void ShowdownStart()
     {
-        // что то
+        if (playerList[0].CurrentStake < playerList[1].CurrentStake)
+        {
+            int refund = playerList[1].CurrentStake - playerList[0].CurrentStake;
+            playerList[1].GetWinnings(refund);
+            Bank -= refund;
+        }
+        else if (playerList[0].CurrentStake > playerList[1].CurrentStake)
+        {
+            int refund = playerList[0].CurrentStake - playerList[1].CurrentStake;
+            playerList[0].GetWinnings(refund);
+            Bank -= refund;
+        }
     }
 }
